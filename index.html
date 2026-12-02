@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>REST Query Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DATA EXPLORER</p>
+          <h1>REST Query Console</h1>
+        </div>
+        <span class="status" id="status" role="status">Ready</span>
+      </header>
+
+      <section class="panel connection" aria-labelledby="connection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / CONNECTION</p>
+            <h2 id="connection-title">Target settings</h2>
+          </div>
+          <button class="button button-secondary" id="check-connection" type="button">Check connection</button>
+        </div>
+        <div class="field-grid">
+          <label class="field field-protocol">Protocol
+            <select id="protocol"><option value="http">HTTP</option><option value="https">HTTPS</option></select>
+          </label>
+          <label class="field field-host">Host
+            <input id="host" autocomplete="url" placeholder="localhost" value="localhost" />
+          </label>
+          <label class="field field-port">Port
+            <input id="port" inputmode="numeric" placeholder="18080" value="18080" />
+          </label>
+          <label class="field field-model">Data model
+            <select id="model"><option value="tree">Hierarchy</option><option value="table">Tables</option></select>
+          </label>
+          <label class="field field-user">Username
+            <input id="username" autocomplete="username" placeholder="Username" />
+          </label>
+          <label class="field field-password">Password
+            <input id="password" type="password" autocomplete="current-password" placeholder="Password" />
+          </label>
+          <label class="field field-database" id="database-field" hidden>Database
+            <input id="database" placeholder="Optional database name" />
+          </label>
+        </div>
+        <p class="hint">Credentials are sent directly to the selected endpoint and are not saved.</p>
+      </section>
+
+      <section class="panel query-panel" aria-labelledby="query-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / QUERY</p>
+            <h2 id="query-title">Run a statement</h2>
+          </div>
+          <button class="button button-primary" id="run-query" type="button">Run query <span aria-hidden="true">↗</span></button>
+        </div>
+        <label class="visually-hidden" for="sql">SQL statement</label>
+        <textarea id="sql" spellcheck="false" placeholder="Enter a query, for example: SELECT * FROM root.factory.device LIMIT 100">SHOW DATABASES</textarea>
+        <div class="query-footer">
+          <span>Ctrl / ⌘ + Enter to run</span>
+          <span id="result-summary">No results yet</span>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">03 / RESULTS</p>
+            <h2 id="results-title">Result set</h2>
+          </div>
+          <button class="button button-secondary" id="download-csv" type="button" disabled>Download CSV</button>
+        </div>
+        <div class="table-wrap" id="table-wrap">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">⌁</span>
+            <p>Query results will appear here.</p>
+          </div>
+          <table id="results-table" hidden></table>
+        </div>
+      </section>
+
+      <footer>Direct browser connection · No query history is retained</footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
