@@ -1,6 +1,8 @@
 # IoTDB REST Dashboard
 
-Dependency-free browser console that runs SQL against Apache IoTDB over its REST API and exports the result set as CSV.
+English | [中文](README_ZH.md)
+
+Dependency-free browser console that runs SQL against Apache IoTDB over its REST API (Tree REST v2 and Table REST v1) and exports the result set as CSV.
 
 [![CI](https://github.com/iotdb-ecosystem/iotdb-rest-dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iotdb-ecosystem/iotdb-rest-dashboard/actions/workflows/ci.yml)
 
@@ -39,7 +41,7 @@ npm ci
 npm test
 ```
 
-No IoTDB instance, no network and no dependencies are involved: the suite imports `api.mjs` and drives it with a stub `fetch`, covering route selection, query detection, both response shapes, Basic auth, transport failures and non-query statements.
+CI runs exactly `npm ci` and `npm test` on Node 20.x and 22.x. No IoTDB instance, no network and no dependencies are involved: the suite imports `api.mjs` and drives it with a stub `fetch`, covering route selection, query detection, both response shapes, Basic auth, transport failures and non-query statements.
 
 ## Configuration
 
@@ -68,8 +70,8 @@ SELECT * FROM root.factory.room LIMIT 20;
 
 ## Project status
 
-Independent project - no affiliation with, or endorsement by, the Apache Software Foundation, Apache IoTDB or Timecho.
+Independent project. Maintained here; contributions and adoption inquiries are welcome.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
