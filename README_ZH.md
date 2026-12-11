@@ -74,7 +74,7 @@ SELECT * FROM root.factory.room LIMIT 20;
 
 ## 上游来源
 
-本项目是 [`xielaoshi99/balloonfish`](https://github.com/xielaoshi99/balloonfish) 的 Apache IoTDB 对应实现，该上游是面向 TDengine 的GUI集成。上游采用 MIT 协议，本项目改编自上游的部分沿用该协议，署名见 [NOTICE](NOTICE)。
+本项目是 [`xielaoshi99/balloonfish`](https://github.com/xielaoshi99/balloonfish) 的 Apache IoTDB 对应实现，该上游是面向 TDengine 的 GUI 集成。上游采用 MIT 协议，本项目改编自上游的部分沿用该协议，署名见 [NOTICE](NOTICE)。
 
 ## 许可证
 
