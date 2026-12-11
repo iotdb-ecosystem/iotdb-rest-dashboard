@@ -72,6 +72,10 @@ SELECT * FROM root.factory.room LIMIT 20;
 
 Independent project. Maintained here; contributions and adoption inquiries are welcome.
 
+## Provenance
+
+This project is the Apache IoTDB counterpart of [`xielaoshi99/balloonfish`](https://github.com/xielaoshi99/balloonfish), a TDengine GUI tool integration. Upstream is licensed under MIT; any upstream code adapted for IoTDB remains under that license. Attribution is recorded in [NOTICE](NOTICE).
+
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE).
